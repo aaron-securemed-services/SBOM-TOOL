@@ -1,0 +1,421 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-15T14:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "sbomtool",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "device",
+      "bom-ref": "device",
+      "name": "PulseFlow Infusion Pump (fictional)",
+      "version": "2.3.0"
+    },
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Example Medical Inc. Product Security"
+      }
+    ],
+    "manufacturer": {
+      "name": "Example Medical Inc."
+    },
+    "supplier": {
+      "name": "Example Medical Inc."
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "pump-control-app",
+      "name": "pump-control-app",
+      "version": "2.3.0",
+      "supplier": {
+        "name": "Example Medical Inc."
+      },
+      "description": "Dose calculation and motor control application",
+      "properties": [
+        {
+          "name": "sbomtool:supportLevel",
+          "value": "Actively maintained"
+        },
+        {
+          "name": "cdx:lifecycle:milestone:endOfSupport",
+          "value": "2033-12-31"
+        },
+        {
+          "name": "sbomtool:eosSource",
+          "value": "Device service-life plan"
+        },
+        {
+          "name": "sbomtool:origin",
+          "value": "In-house"
+        }
+      ]
+    },
+    {
+      "type": "operating-system",
+      "bom-ref": "linux-kernel",
+      "name": "linux",
+      "version": "4.19.191",
+      "supplier": {
+        "name": "Linux Kernel Organization"
+      },
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "cpe": "cpe:2.3:o:linux:linux_kernel:4.19.191:*:*:*:*:*:*:*",
+      "properties": [
+        {
+          "name": "sbomtool:supportLevel",
+          "value": "No longer maintained"
+        },
+        {
+          "name": "cdx:lifecycle:milestone:endOfSupport",
+          "value": "2024-12-05"
+        },
+        {
+          "name": "sbomtool:eosSource",
+          "value": "kernel.org longterm release table (4.19 series)"
+        },
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "openssl",
+      "name": "openssl",
+      "version": "1.1.1k",
+      "supplier": {
+        "name": "OpenSSL Software Foundation"
+      },
+      "licenses": [
+        {
+          "expression": "OpenSSL"
+        }
+      ],
+      "cpe": "cpe:2.3:a:openssl:openssl:1.1.1k:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/openssl@1.1.1k",
+      "properties": [
+        {
+          "name": "sbomtool:supportLevel",
+          "value": "No longer maintained"
+        },
+        {
+          "name": "cdx:lifecycle:milestone:endOfSupport",
+          "value": "2023-09-11"
+        },
+        {
+          "name": "sbomtool:eosSource",
+          "value": "openssl.org: 1.1.1 series end of life"
+        },
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "zlib",
+      "name": "zlib",
+      "version": "1.2.11",
+      "supplier": {
+        "name": "zlib project (Jean-loup Gailly, Mark Adler)"
+      },
+      "licenses": [
+        {
+          "expression": "Zlib"
+        }
+      ],
+      "cpe": "cpe:2.3:a:zlib:zlib:1.2.11:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/zlib@1.2.11",
+      "properties": [
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "log4j-core",
+      "name": "log4j-core",
+      "version": "2.14.1",
+      "supplier": {
+        "name": "Apache Software Foundation"
+      },
+      "description": "Logging library used by the service/maintenance console",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "cpe": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+      "properties": [
+        {
+          "name": "sbomtool:supportLevel",
+          "value": "Actively maintained"
+        },
+        {
+          "name": "sbomtool:eosSource",
+          "value": "Apache Logging publishes no end-of-support date for the 2.x line; reviewed each release"
+        },
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sqlite",
+      "name": "sqlite",
+      "version": "3.31.1",
+      "supplier": {
+        "name": "SQLite Consortium"
+      },
+      "licenses": [
+        {
+          "license": {
+            "name": "Public Domain"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:sqlite:sqlite:3.31.1:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/sqlite@3.31.1",
+      "properties": [
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "busybox",
+      "name": "busybox",
+      "version": "1.31.1",
+      "supplier": {
+        "name": "BusyBox project"
+      },
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "cpe": "cpe:2.3:a:busybox:busybox:1.31.1:*:*:*:*:*:*:*",
+      "purl": "pkg:generic/busybox@1.31.1",
+      "properties": [
+        {
+          "name": "sbomtool:origin",
+          "value": "Open source"
+        }
+      ]
+    },
+    {
+      "type": "firmware",
+      "bom-ref": "vitalrtos",
+      "name": "VitalRTOS (fictional)",
+      "version": "7.2",
+      "supplier": {
+        "name": "Example Embedded Systems Ltd."
+      },
+      "description": "Real-time OS on the motor-control microcontroller",
+      "licenses": [
+        {
+          "license": {
+            "name": "Commercial license agreement"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "sbomtool:supportLevel",
+          "value": "Actively maintained"
+        },
+        {
+          "name": "cdx:lifecycle:milestone:endOfSupport",
+          "value": "2027-06-30"
+        },
+        {
+          "name": "sbomtool:eosSource",
+          "value": "Supplier support contract"
+        },
+        {
+          "name": "sbomtool:origin",
+          "value": "Commercial"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "device",
+      "dependsOn": [
+        "pump-control-app",
+        "linux-kernel",
+        "busybox",
+        "vitalrtos"
+      ]
+    },
+    {
+      "ref": "pump-control-app",
+      "dependsOn": [
+        "openssl",
+        "log4j-core",
+        "sqlite"
+      ]
+    },
+    {
+      "ref": "linux-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "openssl",
+      "dependsOn": [
+        "zlib"
+      ]
+    },
+    {
+      "ref": "zlib",
+      "dependsOn": []
+    },
+    {
+      "ref": "log4j-core",
+      "dependsOn": []
+    },
+    {
+      "ref": "sqlite",
+      "dependsOn": []
+    },
+    {
+      "ref": "busybox",
+      "dependsOn": []
+    },
+    {
+      "ref": "vitalrtos",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2021-44228",
+      "source": {
+        "name": "Manual"
+      },
+      "ratings": [
+        {
+          "score": 10.0,
+          "severity": "critical",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "cwes": [
+        20,
+        400,
+        502
+      ],
+      "description": "Log4Shell: JNDI lookups in logged strings allow remote code execution.",
+      "recommendation": "FICTIONAL EXAMPLE. Upgrade to log4j-core 2.17.1 in release 2.3.1; until then the service port is disabled by default and field-service bulletin FSB-012 applies.",
+      "published": "2021-12-10T00:00:00Z",
+      "analysis": {
+        "state": "exploitable",
+        "detail": "FICTIONAL EXAMPLE. The maintenance console logs the username typed at the service port, so attacker-controlled text reaches Log4j. Code execution on the application processor could alter infusion parameters: potential for serious patient harm."
+      },
+      "affects": [
+        {
+          "ref": "log4j-core"
+        }
+      ],
+      "properties": [
+        {
+          "name": "sbomtool:kev",
+          "value": "true"
+        },
+        {
+          "name": "sbomtool:kev:dateAdded",
+          "value": "2021-12-10"
+        },
+        {
+          "name": "sbomtool:kev:dueDate",
+          "value": "2021-12-24"
+        },
+        {
+          "name": "sbomtool:kev:knownRansomwareCampaignUse",
+          "value": "Known"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-0778",
+      "source": {
+        "name": "Manual"
+      },
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "description": "Infinite loop in BN_mod_sqrt() when parsing certificates with crafted elliptic-curve parameters (denial of service).",
+      "published": "2022-03-15T00:00:00Z",
+      "analysis": {
+        "state": "in_triage"
+      },
+      "affects": [
+        {
+          "ref": "openssl"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2018-25032",
+      "source": {
+        "name": "Manual"
+      },
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "description": "Memory corruption in zlib when compressing (deflate) crafted input.",
+      "published": "2022-03-25T00:00:00Z",
+      "analysis": {
+        "state": "not_affected",
+        "justification": "code_not_reachable",
+        "detail": "FICTIONAL EXAMPLE. The device only decompresses (inflate) signed update packages; the vulnerable deflate code path is never called."
+      },
+      "affects": [
+        {
+          "ref": "zlib"
+        }
+      ]
+    }
+  ]
+}

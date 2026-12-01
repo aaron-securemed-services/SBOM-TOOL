@@ -1,0 +1,381 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "PulseFlow Infusion Pump (fictional) SBOM",
+  "documentNamespace": "https://example.org/spdx/PulseFlow-Infusion-Pump-fictional-fb016898-88a6-46a5-8ee1-95ebf87dee09",
+  "creationInfo": {
+    "created": "2026-11-15T14:00:00Z",
+    "creators": [
+      "Tool: sbomtool-0.1.0",
+      "Organization: Example Medical Inc. Product Security"
+    ]
+  },
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-device",
+      "name": "PulseFlow Infusion Pump (fictional)",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "primaryPackagePurpose": "DEVICE",
+      "supplier": "Organization: Example Medical Inc.",
+      "versionInfo": "2.3.0"
+    },
+    {
+      "SPDXID": "SPDXRef-pump-control-app",
+      "name": "pump-control-app",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: Example Medical Inc.",
+      "primaryPackagePurpose": "APPLICATION",
+      "versionInfo": "2.3.0",
+      "description": "Dose calculation and motor control application",
+      "validUntilDate": "2033-12-31T00:00:00Z",
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:supportLevel=Actively maintained"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=In-house"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:eosSource=Device service-life plan"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-linux-kernel",
+      "name": "linux",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-only",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: Linux Kernel Organization",
+      "primaryPackagePurpose": "OPERATING-SYSTEM",
+      "versionInfo": "4.19.191",
+      "externalRefs": [
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:o:linux:linux_kernel:4.19.191:*:*:*:*:*:*:*"
+        }
+      ],
+      "validUntilDate": "2024-12-05T00:00:00Z",
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:supportLevel=No longer maintained"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:eosSource=kernel.org longterm release table (4.19 series)"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-openssl",
+      "name": "openssl",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "OpenSSL",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: OpenSSL Software Foundation",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.1.1k",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/openssl@1.1.1k"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:openssl:openssl:1.1.1k:*:*:*:*:*:*:*"
+        }
+      ],
+      "validUntilDate": "2023-09-11T00:00:00Z",
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:supportLevel=No longer maintained"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:eosSource=openssl.org: 1.1.1 series end of life"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-zlib",
+      "name": "zlib",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: zlib project (Jean-loup Gailly, Mark Adler)",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "1.2.11",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/zlib@1.2.11"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:zlib:zlib:1.2.11:*:*:*:*:*:*:*"
+        }
+      ],
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-log4j-core",
+      "name": "log4j-core",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: Apache Software Foundation",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "2.14.1",
+      "description": "Logging library used by the service/maintenance console",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:supportLevel=Actively maintained"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:eosSource=Apache Logging publishes no end-of-support date for the 2.x line; reviewed each release"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-sqlite",
+      "name": "sqlite",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: SQLite Consortium",
+      "primaryPackagePurpose": "LIBRARY",
+      "versionInfo": "3.31.1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/sqlite@3.31.1"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:sqlite:sqlite:3.31.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:licenseText=Public Domain"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-busybox",
+      "name": "busybox",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-2.0-only",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: BusyBox project",
+      "primaryPackagePurpose": "APPLICATION",
+      "versionInfo": "1.31.1",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:generic/busybox@1.31.1"
+        },
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:busybox:busybox:1.31.1:*:*:*:*:*:*:*"
+        }
+      ],
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Open source"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-vitalrtos",
+      "name": "VitalRTOS (fictional)",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "supplier": "Organization: Example Embedded Systems Ltd.",
+      "primaryPackagePurpose": "FIRMWARE",
+      "versionInfo": "7.2",
+      "description": "Real-time OS on the motor-control microcontroller",
+      "validUntilDate": "2027-06-30T00:00:00Z",
+      "annotations": [
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:supportLevel=Actively maintained"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:origin=Commercial"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:eosSource=Supplier support contract"
+        },
+        {
+          "annotationDate": "2026-11-15T14:00:00Z",
+          "annotationType": "OTHER",
+          "annotator": "Tool: sbomtool-0.1.0",
+          "comment": "sbomtool:licenseText=Commercial license agreement"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-device"
+    },
+    {
+      "spdxElementId": "SPDXRef-device",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-pump-control-app"
+    },
+    {
+      "spdxElementId": "SPDXRef-device",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-linux-kernel"
+    },
+    {
+      "spdxElementId": "SPDXRef-device",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-busybox"
+    },
+    {
+      "spdxElementId": "SPDXRef-device",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-vitalrtos"
+    },
+    {
+      "spdxElementId": "SPDXRef-pump-control-app",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-openssl"
+    },
+    {
+      "spdxElementId": "SPDXRef-pump-control-app",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-log4j-core"
+    },
+    {
+      "spdxElementId": "SPDXRef-pump-control-app",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-sqlite"
+    },
+    {
+      "spdxElementId": "SPDXRef-openssl",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-zlib"
+    }
+  ]
+}
