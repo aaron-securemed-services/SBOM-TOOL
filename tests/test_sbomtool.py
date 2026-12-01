@@ -372,3 +372,20 @@ def test_web_page_is_up_to_date():
     result = subprocess.run([sys.executable, str(ROOT / "web" / "build.py"), "--check"],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_sbom_text_cannot_become_a_spreadsheet_formula(tmp_path):
+    evil = '=HYPERLINK("http://example.invalid","click")'
+    s = Sbom(device_name="=1+1", author=evil, components=[
+        Component(ref="a", name=evil, version="=2+2", supplier="+cmd", description=evil)],
+        vulnerabilities=[Vulnerability(component_ref="a", id="CVE-2020-0001", description=evil,
+                                       risk_assessment=evil)])
+    path = tmp_path / "f.xlsx"
+    write_workbook(s, str(path), summary=sca.summarize(s), findings=gap_check(s))
+    wb = load_workbook(path)
+    formulas = [(ws.title, c.coordinate) for ws in wb for row in ws.iter_rows() for c in row
+                if c.data_type == "f"]
+    assert formulas and all(sheet == "Components" and coord.startswith("O") for sheet, coord in formulas)
+    back = read_workbook(str(path))                      # and the text itself survives intact
+    assert back.components[0].name == evil and back.device_name == "=1+1"
+    assert back.vulnerabilities[0].risk_assessment == evil

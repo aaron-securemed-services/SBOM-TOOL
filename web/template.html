@@ -178,7 +178,7 @@ footer { color: var(--muted); font-size: .88rem; }
       Version __VERSION__. MIT licensed.
       <a href="https://github.com/aaron-securemed-services/SBOM-TOOL#readme" rel="noopener">Instructions and command-line version</a> ·
       <a href="https://github.com/aaron-securemed-services/SBOM-TOOL/blob/main/docs/FDA-EXPECTATIONS.md" rel="noopener">What FDA expects from an SBOM</a></p>
-    <p>Runs the Python package in your browser with Pyodide, loaded from cdn.jsdelivr.net.</p>
+    <p>__RUNTIME_NOTE__</p>
   </footer>
 </main>
 
@@ -422,12 +422,14 @@ for (const name of ['components', 'vulnerabilities', 'findings']) {
 
 // ---------- start ----------
 setBusy(true);
-status('Loading the Python runtime (about 12 MB the first time, then cached) …');
-call('init', {base: payload.base, wheels: payload.wheels, sources: payload.sources})
+status('Loading the Python runtime (about 13 MB the first time, then cached) …');
+// The worker runs from a blob: address, so it needs the runtime's full address.
+const runtimeBase = new URL(payload.base, location.href).href;
+call('init', {base: runtimeBase, wheels: payload.wheels, sources: payload.sources})
   .then(() => { ready = true; setBusy(false); status('Ready.'); })
   .catch((err) => {
     status('');
-    fail('The tool could not start. It needs an internet connection to load Pyodide from cdn.jsdelivr.net. Details: ' + lastLine(err.message));
+    fail('The tool could not start because the Python runtime did not load from ' + new URL(runtimeBase).host + '. Check your internet connection and reload. Details: ' + lastLine(err.message));
   });
 </script>
 </body>
