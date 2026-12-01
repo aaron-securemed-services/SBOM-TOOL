@@ -222,7 +222,7 @@ def load_kev(path: Optional[str] = None, fetch: Fetcher = fetch_json, log=print)
                 break
             except Exception as exc:
                 last = exc
-                log(f"  KEV: could not reach {urllib.parse.urlparse(url).netloc} ({exc})")
+                log(f"  KEV: {urllib.parse.urlparse(url).netloc} not reachable, trying the next source ({exc})")
         if doc is None:
             raise RuntimeError(f"Could not download the CISA KEV catalog: {last}")
     return {e["cveID"].upper(): e for e in doc.get("vulnerabilities", []) if e.get("cveID")}

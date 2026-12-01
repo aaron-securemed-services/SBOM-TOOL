@@ -320,3 +320,55 @@ def test_cli_errors(tmp_path, capsys):
     assert main(["template", "-o", str(tmp_path / "t.xlsx"), "--example"]) == 0
     assert len(read_workbook(str(tmp_path / "t.xlsx")).components) == 2
     assert main(["check", str(EXAMPLE)]) == 1
+
+
+def test_web_api(tmp_path):
+    from sbomtool import webapi
+    webapi._state["sbom"] = None
+    assert json.loads(webapi.run_sca("{}"))["error"] == "Open an SBOM first"
+    bad = json.loads(webapi.load_file("notes.json", b"<bom/>"))
+    assert bad["error"].startswith("notes.json: not valid JSON")
+    assert "error" in json.loads(webapi.load_file("x.xlsx", b"not a zip"))
+
+    view = json.loads(webapi.load_file("C:\\fakepath\\infusion pump.cdx.json", EXAMPLE.read_bytes()))
+    assert view["stem"] == "infusion-pump" and view["summary"]["components"] == 8
+    assert view["components"][2]["eos_status"] == sca.EOS_PAST
+    assert any(f["severity"] == "High" for f in view["findings"])
+
+    logs = []
+    fetch = lambda url, data=None, headers=None, timeout=30: {"vulnerabilities": list(KEV.values())}
+    view = json.loads(webapi.run_sca(json.dumps(
+        {"add_cves": ["log4j-core=" + LOG4SHELL], "kev": True}), fetch, logs.append))
+    assert view["summary"]["kev"] == 1 and view["vulnerabilities"][0]["kev"] is True
+    assert any("1 of 1 listed" in line for line in logs)
+    view = json.loads(webapi.run_sca(json.dumps({"kev_data": json.dumps({"vulnerabilities": []})}),
+                                     fetch, logs.append))
+    assert view["summary"]["kev"] == 0
+    assert "no component with Ref ID" in json.loads(
+        webapi.run_sca(json.dumps({"add_cves": ["nope=CVE-2020-1234"]}), fetch, logs.append))["error"]
+
+    def broken(*a, **k):
+        raise OSError("api.osv.dev: offline, blocked")
+    view = json.loads(webapi.run_sca(json.dumps({"osv": True, "epss": True, "eol": True}), broken, logs.append))
+    assert "components" in view and any("offline, blocked" in line for line in logs)
+
+    for kind in ("xlsx", "sca"):
+        p = tmp_path / f"{kind}.xlsx"
+        p.write_bytes(webapi.export(kind))
+        assert len(read_workbook(str(p)).vulnerabilities) == 1
+        assert ("SCA Summary" in load_workbook(p).sheetnames) == (kind == "sca")
+    assert json.loads(webapi.export("cyclonedx"))["vulnerabilities"][0]["id"] == LOG4SHELL
+    assert json.loads(webapi.export("spdx"))["spdxVersion"] == "SPDX-2.3"
+    p = tmp_path / "t.xlsx"
+    p.write_bytes(webapi.template(True))
+    assert len(read_workbook(str(p)).components) == 2
+    # a workbook downloaded from the page can be loaded back into it
+    view = json.loads(webapi.load_file("again.xlsx", webapi.export("sca")))
+    assert view["summary"]["vulnerabilities"] == 1 and view["info"]["format"].startswith("CycloneDX")
+
+
+def test_web_page_is_up_to_date():
+    import subprocess, sys
+    result = subprocess.run([sys.executable, str(ROOT / "web" / "build.py"), "--check"],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr

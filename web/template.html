@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="no-referrer">
+<title>SBOM Learning Tool</title>
+<style>
+:root {
+  --bg: #f4f6f9; --card: #ffffff; --ink: #18212f; --muted: #5b6676; --line: #d8dee8;
+  --accent: #1f4e8c; --accent-ink: #ffffff; --head: #eef2f7;
+  --red-bg: #fbe0d8; --red-ink: #8a1c0b; --amber-bg: #fdefc2; --amber-ink: #6b4a00;
+  --green-bg: #d9eccb; --green-ink: #24521a; --warn-bg: #fff4e5; --warn-line: #d9822b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10151d; --card: #1a212c; --ink: #e6ebf2; --muted: #9aa6b6; --line: #303a49;
+    --accent: #7fb0ee; --accent-ink: #0d1520; --head: #222b38;
+    --red-bg: #55201a; --red-ink: #ffc9bf; --amber-bg: #4d3c0c; --amber-ink: #ffe29a;
+    --green-bg: #21401c; --green-ink: #c5ecb6; --warn-bg: #3a2a12; --warn-line: #d9822b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+a { color: var(--accent); }
+.sub { color: var(--muted); margin-bottom: 16px; }
+.warn { background: var(--warn-bg); border-left: 5px solid var(--warn-line); padding: 12px 16px;
+  border-radius: 6px; margin-bottom: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 20px; margin-bottom: 20px; }
+.drop { display: block; border: 2px dashed var(--line); border-radius: 10px; padding: 28px 16px;
+  text-align: center; cursor: pointer; margin-bottom: 12px; }
+.drop.over, .drop:focus-within { border-color: var(--accent); background: var(--head); }
+.drop strong { display: block; font-size: 1.05rem; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row + .row { margin-top: 12px; }
+button { font: inherit; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--warn-line); outline-offset: 2px; }
+input[type=text], select { font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--card); color: var(--ink); min-width: 0; }
+.muted, small { color: var(--muted); }
+small { display: block; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.fact { background: var(--head); border-radius: 8px; padding: 10px 12px; }
+.fact b { display: block; font-size: 1.3rem; overflow-wrap: anywhere; }
+.fact span { color: var(--muted); font-size: .85rem; }
+.fact.wide { grid-column: span 2; }
+.fact.wide b { font-size: 1.05rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.tabs button { background: transparent; color: var(--ink); border-color: var(--line); }
+.tabs button[aria-selected=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--head); position: sticky; top: 0; white-space: nowrap; }
+td { overflow-wrap: anywhere; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .82rem; white-space: nowrap; }
+.red { background: var(--red-bg); color: var(--red-ink); }
+.amber { background: var(--amber-bg); color: var(--amber-ink); }
+.green { background: var(--green-bg); color: var(--green-ink); }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 20px; margin: 12px 0; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; }
+.checks input { margin-top: 5px; }
+pre { background: var(--head); border-radius: 8px; padding: 12px; margin: 12px 0 0; font-size: .85rem;
+  white-space: pre-wrap; max-height: 220px; overflow-y: auto; }
+.error { color: var(--red-ink); background: var(--red-bg); padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+#status { margin-bottom: 20px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+footer { color: var(--muted); font-size: .88rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SBOM Learning Tool</h1>
+  <p class="sub">Convert a medical device software bill of materials between machine-readable
+    formats and Excel, and build a software composition analysis with CVEs, CISA KEV flags and
+    end-of-support dates.</p>
+
+  <div class="warn" role="note"><strong>For learning purposes only. This tool has not been
+    validated for industry use.</strong> Do not use it to prepare a regulatory submission, to
+    make patient-safety or product-security decisions, or as evidence of compliance. Look-up
+    results can be incomplete or wrong.</div>
+
+  <div id="status" class="muted" role="status" aria-live="polite">Starting…</div>
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section class="card" aria-labelledby="h-open">
+    <h2 id="h-open">1. Open an SBOM</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".json,.xlsx,.xlsm,application/json">
+      <strong>Choose a file or drop it here</strong>
+      <span class="muted">CycloneDX JSON, SPDX 2.x JSON, or a workbook made by this tool (.xlsx)</span>
+    </label>
+    <div class="row">
+      <button type="button" class="ghost" id="btn-example">Try the example infusion pump</button>
+      <button type="button" class="ghost" id="btn-template">Blank Excel template</button>
+      <button type="button" class="ghost" id="btn-template-ex">Template with example rows</button>
+    </div>
+    <p class="muted">
+      <small>Your file is processed inside this browser tab and is not uploaded anywhere.
+      To write an SBOM by hand, download a template, fill it in with Excel, and open it here.</small></p>
+  </section>
+
+  <section class="card" id="sec-sbom" aria-labelledby="h-sbom" hidden>
+    <h2 id="h-sbom">Your SBOM</h2>
+    <div class="facts" id="facts"></div>
+    <div class="tabs" role="tablist" aria-label="SBOM contents">
+      <button type="button" role="tab" id="tab-components" aria-selected="true" aria-controls="panel">Components</button>
+      <button type="button" role="tab" id="tab-vulnerabilities" aria-selected="false" aria-controls="panel">Vulnerabilities</button>
+      <button type="button" role="tab" id="tab-findings" aria-selected="false" aria-controls="panel">FDA gap check</button>
+    </div>
+    <div class="scroll" id="panel" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section class="card" id="sec-convert" aria-labelledby="h-convert" hidden>
+    <h2 id="h-convert">2. Convert</h2>
+    <div class="row">
+      <button type="button" id="btn-xlsx">Download Excel workbook</button>
+      <button type="button" id="btn-cdx">Download CycloneDX 1.6 JSON</button>
+      <button type="button" id="btn-spdx">Download SPDX 2.3 JSON</button>
+    </div>
+    <p><small>SPDX 2.3 keeps CVE IDs as advisory links only. Use CycloneDX to carry the full
+      vulnerability analysis.</small></p>
+  </section>
+
+  <section class="card" id="sec-sca" aria-labelledby="h-sca" hidden>
+    <h2 id="h-sca">3. Software composition analysis</h2>
+    <p>Add CVEs to components, then run look-ups. The result is a separate workbook with a
+      Vulnerabilities sheet, an SCA Summary and an FDA Gap Check. Write your risk assessments
+      and risk controls in Excel, then open that workbook here again to export it.</p>
+    <div class="row">
+      <label for="cve-ref">Component</label>
+      <select id="cve-ref"></select>
+      <label for="cve-id">CVE ID</label>
+      <input type="text" id="cve-id" placeholder="CVE-2021-44228" size="18" autocomplete="off" spellcheck="false">
+      <button type="button" class="ghost" id="btn-add-cve">Add CVE</button>
+    </div>
+    <hr>
+    <div class="checks">
+      <label><input type="checkbox" id="opt-kev" checked><span>Flag CVEs in the CISA KEV catalog
+        <small>Downloads the catalog from cisa.gov or CISA's GitHub mirror.</small></span></label>
+      <label><input type="checkbox" id="opt-osv"><span>Find vulnerabilities by purl
+        <small>Sends each component's purl to api.osv.dev.</small></span></label>
+      <label><input type="checkbox" id="opt-eol"><span>Fill blank end-of-support dates
+        <small>Sends product names to endoflife.date. Confirm every date with the supplier.</small></span></label>
+      <label><input type="checkbox" id="opt-epss"><span>Add EPSS exploit-probability scores
+        <small>Sends CVE IDs to api.first.org.</small></span></label>
+      <label><input type="checkbox" id="opt-nvd"><span>Find vulnerabilities by CPE (slow)
+        <small>Sends each CPE to services.nvd.nist.gov, about 7 seconds per component.</small></span></label>
+    </div>
+    <div class="row">
+      <label for="kev-file">Offline? Use a KEV catalog file you downloaded:</label>
+      <input type="file" id="kev-file" accept=".json,application/json">
+    </div>
+    <p><small>Only component identifiers and CVE IDs are sent. The device name, manufacturer
+      and your analysis text stay in this tab.</small></p>
+    <div class="row">
+      <button type="button" id="btn-run">Run look-ups</button>
+      <button type="button" id="btn-sca">Download SCA workbook</button>
+      <button type="button" class="ghost" id="btn-vex">Download CycloneDX with analysis</button>
+    </div>
+    <pre id="log" aria-live="polite" hidden></pre>
+  </section>
+
+  <footer>
+    <p>A free teaching tool from <a href="https://www.securemed.services" rel="noopener">SecureMed Services</a>.
+      Version __VERSION__. MIT licensed.
+      <a href="https://github.com/aaron-securemed-services/SBOM-TOOL#readme" rel="noopener">Instructions and command-line version</a> ·
+      <a href="https://github.com/aaron-securemed-services/SBOM-TOOL/blob/main/docs/FDA-EXPECTATIONS.md" rel="noopener">What FDA expects from an SBOM</a></p>
+    <p>Runs the Python package in your browser with Pyodide, loaded from cdn.jsdelivr.net.</p>
+  </footer>
+</main>
+
+<script type="application/json" id="payload">__PAYLOAD__</script>
+
+<script type="text/plain" id="worker-src">
+let api = null;
+const send = (m) => self.postMessage(m);
+const log = (m) => send({log: String(m)});
+function fromBase64(text) {
+  const bin = atob(text);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+self.onmessage = async (event) => {
+  const {id, cmd, args} = event.data;
+  try {
+    let result;
+    if (cmd === 'init') {
+      const cfg = args[0];
+      const {loadPyodide} = await import(cfg.base + 'pyodide.mjs');
+      const py = await loadPyodide({indexURL: cfg.base});
+      py.FS.mkdirTree('/app/sbomtool');
+      for (const wheel of cfg.wheels) py.unpackArchive(fromBase64(wheel), 'wheel', {extractDir: '/app'});
+      for (const [name, source] of Object.entries(cfg.sources)) py.FS.writeFile('/app/sbomtool/' + name, source);
+      py.runPython("import sys; sys.path.insert(0, '/app')");
+      api = py.pyimport('sbomtool.webapi');
+      result = py.version;
+    } else if (cmd === 'run_sca') {
+      result = api.run_sca.callKwargs(args[0], {log});
+    } else {
+      result = api[cmd](...args);
+    }
+    if (result && typeof result.toJs === 'function') {
+      const value = result.toJs();
+      result.destroy();
+      result = value;
+    }
+    send({id, result});
+  } catch (err) {
+    send({id, error: String((err && err.message) || err)});
+  }
+};
+</script>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const payload = JSON.parse($('payload').textContent);
+let view = null;
+let tab = 'components';
+let ready = false;
+
+// ---------- worker plumbing ----------
+const worker = new Worker(
+  // A classic (not module) worker: module workers cannot start from a page opened as a local file.
+  URL.createObjectURL(new Blob([$('worker-src').textContent], {type: 'text/javascript'})));
+const pending = new Map();
+let seq = 0;
+worker.onmessage = (event) => {
+  const msg = event.data;
+  if (msg.log !== undefined) { appendLog(msg.log); return; }
+  const waiter = pending.get(msg.id);
+  if (!waiter) return;
+  pending.delete(msg.id);
+  if (msg.error) waiter.reject(new Error(msg.error)); else waiter.resolve(msg.result);
+};
+worker.onerror = (event) => fail('The Python runtime could not start: ' + (event.message || 'unknown error'));
+function call(cmd, ...args) {
+  return new Promise((resolve, reject) => {
+    const id = ++seq;
+    pending.set(id, {resolve, reject});
+    worker.postMessage({id, cmd, args});
+  });
+}
+
+// ---------- small helpers ----------
+function el(tag, attrs, children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (key === 'text') node.textContent = value; else node.setAttribute(key, value);
+  }
+  for (const child of children || []) node.append(child);
+  return node;
+}
+function status(text) { $('status').textContent = text; }
+function fail(text) { const box = $('error'); box.textContent = text; box.hidden = false; }
+function clearError() { $('error').hidden = true; }
+function appendLog(line) { const log = $('log'); log.hidden = false; log.textContent += line + '\n'; log.scrollTop = log.scrollHeight; }
+function setBusy(busy) {
+  for (const button of document.querySelectorAll('button:not([role=tab])')) button.disabled = busy || !ready;
+  $('file').disabled = busy || !ready;
+}
+async function guarded(message, work) {
+  clearError(); setBusy(true); status(message);
+  try { await work(); status('Ready.'); }
+  catch (err) { fail(lastLine(err.message)); status('Ready.'); }
+  finally { setBusy(false); }
+}
+function lastLine(text) {
+  const lines = String(text).trim().split('\n');
+  return lines[lines.length - 1].replace(/^\w+(\.\w+)*(Error|Exception): /, '');
+}
+function save(bytes, name, type) {
+  const url = URL.createObjectURL(new Blob([bytes], {type}));
+  const link = el('a', {href: url, download: name});
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+// ---------- rendering ----------
+function pill(text, tone) { return el('span', {class: 'pill ' + (tone || ''), text}); }
+function eosTone(s) {
+  if (s === 'Supported') return 'green';
+  if (s.startsWith('Past') || s.startsWith('Unsupported') || s.startsWith('Check')) return 'red';
+  return 'amber';
+}
+function sevTone(s) { s = (s || '').toLowerCase(); return s === 'critical' || s === 'high' ? 'red' : s === 'medium' ? 'amber' : ''; }
+function table(headers, rows, empty) {
+  if (!rows.length) return el('p', {class: 'muted', text: empty});
+  const head = el('tr', {}, headers.map((h) => el('th', {scope: 'col', text: h})));
+  const body = rows.map((cells) => el('tr', {}, cells.map((c) =>
+    c instanceof Node ? el('td', {}, [c]) : el('td', {text: c === null || c === undefined ? '' : String(c)}))));
+  return el('table', {}, [el('thead', {}, [head]), el('tbody', {}, body)]);
+}
+function renderPanel() {
+  const panel = $('panel');
+  let content;
+  if (tab === 'components') {
+    content = table(['Ref ID', 'Component', 'Version', 'Supplier', 'Level of support', 'End-of-support date', 'EOS status', 'CVEs', 'In KEV'],
+      view.components.map((c) => [c.ref, c.name, c.version, c.supplier, c.support_level || '—', c.eos_date || '—',
+        pill(c.eos_status + (c.days_to_eos !== null && c.days_to_eos >= 0 && c.eos_status !== 'Supported' ? ' (' + c.days_to_eos + ' days)' : ''), eosTone(c.eos_status)),
+        c.vulns, c.kev ? pill(String(c.kev), 'red') : 0]),
+      'This SBOM lists no components.');
+  } else if (tab === 'vulnerabilities') {
+    content = table(['Vulnerability', 'Component', 'Severity', 'CVSS', 'In CISA KEV', 'EPSS', 'Analysis status', 'Risk assessment'],
+      view.vulnerabilities.map((v) => [v.id, v.component, v.severity ? pill(v.severity, sevTone(v.severity)) : '—',
+        v.score === null ? '—' : v.score, v.kev ? pill('Yes', 'red') : 'No', v.epss === null ? '—' : v.epss,
+        v.status || '—', v.assessed ? 'Written' : pill('Missing', 'amber')]),
+      'No vulnerabilities are listed yet. Add CVEs or run look-ups in step 3.');
+  } else {
+    content = table(['Priority', 'Item', 'Finding', 'Where the expectation comes from'],
+      view.findings.map((f) => [pill(f.severity, f.severity === 'High' ? 'red' : f.severity === 'Medium' ? 'amber' : ''),
+        f.item, f.message, f.reference]),
+      'No gaps found by this simple check. That does not mean the SBOM would be accepted by FDA.');
+  }
+  panel.replaceChildren(content);
+  for (const name of ['components', 'vulnerabilities', 'findings']) {
+    $('tab-' + name).setAttribute('aria-selected', String(name === tab));
+  }
+}
+function render() {
+  const s = view.summary, e = s.eos_counts;
+  const past = (e['Past end of support'] || 0) + (e['Unsupported (no date given)'] || 0);
+  const facts = [
+    [view.info.device_name || 'Unnamed device', 'Device' + (view.info.device_version ? ' · version ' + view.info.device_version : '')],
+    [view.info.format, 'Opened as'],
+    [s.components, 'Components'],
+    [past, 'Past end of support'],
+    [e['End of support within 12 months'] || 0, 'End of support within 12 months'],
+    [e['Unknown'] || 0, 'End of support unknown'],
+    [s.vulnerabilities, 'Vulnerabilities listed'],
+    [s.kev, 'In CISA KEV'],
+    [view.findings.filter((f) => f.severity === 'High').length, 'High-priority gaps'],
+  ];
+  $('facts').replaceChildren(...facts.map(([value, label]) =>
+    el('div', {class: typeof value === 'string' ? 'fact wide' : 'fact'}, [el('b', {text: String(value)}), el('span', {text: label})])));
+  $('tab-components').textContent = 'Components (' + view.components.length + ')';
+  $('tab-vulnerabilities').textContent = 'Vulnerabilities (' + view.vulnerabilities.length + ')';
+  $('tab-findings').textContent = 'FDA gap check (' + view.findings.length + ')';
+  $('cve-ref').replaceChildren(...view.components.map((c) =>
+    el('option', {value: c.ref, text: (c.name + ' ' + c.version).trim()})));
+  for (const id of ['sec-sbom', 'sec-convert', 'sec-sca']) $(id).hidden = false;
+  renderPanel();
+}
+function accept(json) {
+  const data = JSON.parse(json);
+  if (data.error) throw new Error(data.error);
+  view = data;
+  render();
+}
+
+// ---------- actions ----------
+async function openFile(name, bytes) {
+  await guarded('Reading ' + name + ' …', async () => {
+    $('log').textContent = ''; $('log').hidden = true;
+    accept(await call('load_file', name, bytes));
+    tab = 'components'; renderPanel();
+    $('sec-sbom').scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+}
+async function download(kind, suffix, type) {
+  await guarded('Building file …', async () => save(await call('export', kind), view.stem + suffix, type));
+}
+async function runSca(options) {
+  await guarded('Running analysis …', async () => {
+    accept(await call('run_sca', JSON.stringify(options)));
+    tab = 'vulnerabilities'; renderPanel();
+  });
+}
+
+$('file').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (file) await openFile(file.name, new Uint8Array(await file.arrayBuffer()));
+  event.target.value = '';
+});
+const drop = $('drop');
+for (const type of ['dragenter', 'dragover']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
+for (const type of ['dragleave', 'drop']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove('over'); });
+drop.addEventListener('drop', async (event) => {
+  const file = event.dataTransfer.files[0];
+  if (file && ready) await openFile(file.name, new Uint8Array(await file.arrayBuffer()));
+});
+$('btn-example').addEventListener('click', () => openFile('infusion-pump.cdx.json', new TextEncoder().encode(payload.example)));
+$('btn-template').addEventListener('click', () => guarded('Building template …', async () => save(await call('template', false), 'sbom-template.xlsx', XLSX)));
+$('btn-template-ex').addEventListener('click', () => guarded('Building template …', async () => save(await call('template', true), 'sbom-template-example.xlsx', XLSX)));
+$('btn-xlsx').addEventListener('click', () => download('xlsx', '.xlsx', XLSX));
+$('btn-cdx').addEventListener('click', () => download('cyclonedx', '.cdx.json', 'application/json'));
+$('btn-spdx').addEventListener('click', () => download('spdx', '.spdx.json', 'application/json'));
+$('btn-sca').addEventListener('click', () => download('sca', '-sca.xlsx', XLSX));
+$('btn-vex').addEventListener('click', () => download('cyclonedx', '-with-analysis.cdx.json', 'application/json'));
+$('btn-add-cve').addEventListener('click', async () => {
+  const cve = $('cve-id').value.trim();
+  if (!cve) { fail('Type a CVE ID such as CVE-2021-44228.'); return; }
+  await runSca({add_cves: [$('cve-ref').value + '=' + cve]});
+  if ($('error').hidden) $('cve-id').value = '';
+});
+$('cve-id').addEventListener('keydown', (event) => { if (event.key === 'Enter') $('btn-add-cve').click(); });
+$('btn-run').addEventListener('click', async () => {
+  const options = {};
+  for (const name of ['kev', 'osv', 'eol', 'epss', 'nvd']) options[name] = $('opt-' + name).checked;
+  const kevFile = $('kev-file').files[0];
+  if (kevFile) { options.kev_data = await kevFile.text(); }
+  await runSca(options);
+});
+for (const name of ['components', 'vulnerabilities', 'findings']) {
+  $('tab-' + name).addEventListener('click', () => { tab = name; renderPanel(); });
+}
+
+// ---------- start ----------
+setBusy(true);
+status('Loading the Python runtime (about 12 MB the first time, then cached) …');
+call('init', {base: payload.base, wheels: payload.wheels, sources: payload.sources})
+  .then(() => { ready = true; setBusy(false); status('Ready.'); })
+  .catch((err) => {
+    status('');
+    fail('The tool could not start. It needs an internet connection to load Pyodide from cdn.jsdelivr.net. Details: ' + lastLine(err.message));
+  });
+</script>
+</body>
+</html>

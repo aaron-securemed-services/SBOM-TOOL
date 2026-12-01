@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Educational SBOM <-> Excel converter and software composition analysis helper for medical device cybersecurity students. NOT validated for industry use."
 readme = "README.md"
 requires-python = ">=3.9"
+license = {text = "MIT"}
 dependencies = ["openpyxl>=3.1"]
 
 [project.optional-dependencies]

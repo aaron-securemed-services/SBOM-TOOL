@@ -19,7 +19,31 @@ of medical device cybersecurity. It lets you:
 > decisions, or as evidence of compliance. The example device, manufacturer and risk assessments
 > in this repository are fictional.
 
-## Install
+## Use it in the browser (no install)
+
+Open `docs/index.html` in Chrome, Edge, Firefox or Safari, either by double-clicking a
+downloaded copy or from a web address once the repository owner has published it with
+GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`).
+
+The page does everything the command line does: open a CycloneDX / SPDX JSON file or a
+workbook, download it as Excel, CycloneDX or SPDX, add CVEs, run the KEV / OSV / EPSS /
+end-of-support look-ups, and download the separate SCA workbook. It runs this same Python
+package inside the browser tab using [Pyodide](https://pyodide.org), so both versions produce
+identical files.
+
+- Your SBOM is processed in the browser tab and is not uploaded. Look-ups send only
+  component identifiers and CVE IDs to the services listed in the table below.
+- It needs an internet connection the first time, to load the Pyodide runtime (about 12 MB)
+  from cdn.jsdelivr.net. Everything else is inside the one HTML file.
+- Risk assessments and risk controls are written in Excel, not in the page: download the
+  SCA workbook, fill it in, then open it in the page again to export it.
+- Some look-up services may refuse requests that come from a web page. The page reports
+  which ones failed and carries on. The command line is not affected by this.
+
+After changing anything under `src/sbomtool/`, rebuild the page with `python web/build.py`
+(the test suite fails if you forget).
+
+## Install the command-line version
 
 Needs Python 3.9 or newer.
 
@@ -159,6 +183,8 @@ sources.
   accepted by FDA.
 - The online look-ups other than the KEV download were tested against recorded example
   responses, not the live services.
+- The browser version was tested in Chromium with the Pyodide runtime served locally; loading
+  it from the public CDN and the look-ups from a web page were not tested live.
 
 ## Development
 
@@ -176,3 +202,9 @@ schemas, which are copied into `tests/schemas/` from the
 [SPDX](https://github.com/spdx/spdx-spec) specification repositories.
 
 `python examples/build_examples.py` regenerates the example outputs.
+
+## License
+
+[MIT](LICENSE). The openpyxl and et_xmlfile wheels in `web/vendor/` (embedded in the web
+page) are MIT licensed by their authors; the JSON schemas in `tests/schemas/` come from the
+CycloneDX (Apache-2.0) and SPDX specification projects.

@@ -81,9 +81,10 @@ def cmd_to_sbom(args) -> int:
     return 0
 
 
-def cmd_template(args) -> int:
+def template_sbom(example: bool = False) -> Sbom:
+    """A blank SBOM for the hand-fill template, optionally with two example rows."""
     sbom = Sbom(sbom_version=1, lifecycle="build")
-    if args.example:
+    if example:
         sbom.device_name, sbom.device_version = "Example Infusion Pump", "1.0.0"
         sbom.manufacturer = sbom.author = "Example Medical Inc."
         sbom.components = [
@@ -98,6 +99,11 @@ def cmd_template(args) -> int:
                       license="Apache-2.0", support_level="Actively maintained",
                       eos_date="2026-09-07", eos_source="openssl.org release strategy (3.0 LTS)"),
         ]
+    return sbom
+
+
+def cmd_template(args) -> int:
+    sbom = template_sbom(args.example)
     write_workbook(sbom, args.output)
     print(f"Wrote {args.output}. Fill in 'SBOM Info' and 'Components', then run:\n"
           f"  sbomtool to-sbom {args.output}")
