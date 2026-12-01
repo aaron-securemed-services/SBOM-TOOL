@@ -344,7 +344,26 @@ def write_workbook(sbom: Sbom, path: str, summary: Optional[Dict[str, Any]] = No
         _write_summary(wb, summary)
     if findings is not None:
         _write_gaps(wb, findings)
+    _neutralise_formulas(wb)
     wb.save(path)
+
+
+def _neutralise_formulas(wb) -> None:
+    """Stop text from an SBOM being run as a spreadsheet formula.
+
+    A component name such as "=HYPERLINK(...)" would otherwise become a live
+    formula when the workbook is opened. Only this tool's own EOS Status
+    formulas are left as formulas; every other cell is stored as plain text.
+    """
+    status_col = [c[0] for c in COMPONENT_COLUMNS].index("EOS Status") + 1
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.data_type != "f":
+                    continue
+                if ws.title == SHEET_COMP and cell.column == status_col and cell.row > 1:
+                    continue
+                cell.data_type = "s"
 
 
 # --------------------------------------------------------------------------

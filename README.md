@@ -43,6 +43,12 @@ identical files.
 After changing anything under `src/sbomtool/`, rebuild the page with `python web/build.py`
 (the test suite fails if you forget).
 
+The same page is also published on the SecureMed website at
+<https://www.securemed.services/tools.html>. That copy is built with
+`python web/build.py --site DIR`, which loads the Pyodide runtime from a `pyodide/` folder
+next to the page instead of a CDN; the website's `tools/sync-tools.py` runs it and fetches
+the runtime pinned in `web/pyodide-runtime.json`.
+
 ## Install the command-line version
 
 Needs Python 3.9 or newer.
@@ -185,6 +191,9 @@ sources.
   responses, not the live services.
 - The browser version was tested in Chromium with the Pyodide runtime served locally; loading
   it from the public CDN and the look-ups from a web page were not tested live.
+- Text from an SBOM is always written to Excel as plain text, so a component name that
+  starts with `=` cannot run as a formula. Treat any workbook from an unknown source with
+  the usual care all the same.
 
 ## Development
 
