@@ -19,6 +19,22 @@ of medical device cybersecurity. It lets you:
 > decisions, or as evidence of compliance. The example device, manufacturer and risk assessments
 > in this repository are fictional.
 
+## Make it your own
+
+This is a free, public tool from [SecureMed Services](https://www.securemed.services),
+released under the [MIT License](LICENSE). You are welcome to fork it and build your own
+version, more specific to what you want to achieve: your own device examples, rules or
+scoring, a report layout that fits your course or team, or your own branding.
+
+1. Click **Fork** at the top of this page to copy the repository into your own GitHub
+   account, or download it as a zip.
+2. Make your changes in your copy. [Development](#development) shows how to install it for editing and run
+   the tests; `python web/build.py` rebuilds the single-page browser version.
+3. Keep the `LICENSE` file and its copyright notice in your version.
+
+A version you change is your own: the learning-purposes-only warning above applies to it
+as well, and SecureMed Services has not reviewed it.
+
 ## Use it in the browser (no install)
 
 Open `docs/index.html` in Chrome, Edge, Firefox or Safari, either by double-clicking a
